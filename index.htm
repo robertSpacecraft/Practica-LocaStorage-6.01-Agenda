@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda en localStorage</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <script defer type="module" src="js/main.js"></script>
+</head>
+
+<body>
+
+    <main id="app">
+
+        <h1>Agenda en LocalStorage</h1>
+
+        <nav id="navBotones">
+            <button id="btnAddContact">+</button>
+            <button id="btnBuscar">Buscar</button>
+        </nav>
+
+        <div id="contenedorSinDatos" class="hidden">
+            <p>No hay contactos</p>
+            <button id="btnAddFirst">+</button>
+        </div>
+
+        <!-- Formulario que usaré para añadir y edittar contactos -->
+        <div id="contenedorFormulario" class="hidden">
+            <h2 id="tituloFormulario">Añadir contacto</h2>
+
+            <form id="formularioContactos">
+
+                <input type="hidden" id="idContacto" name="idContacto">
+
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" required>
+
+                <label for="apellidos">Apellidos:</label>
+                <input type="text" id="apellidos" name="apellidos" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email">
+
+                <label for="telefono">Teléfono:</label>
+                <input type="text" id="telefono" name="telefono">
+
+                <label for="cumpleanos">Cumpleaños:</label>
+                <input type="date" id="cumpleanos" name="cumpleanos">
+
+                <label for="descripcion">Descripción:</label>
+                <textarea id="descripcion" name="descripcion"></textarea>
+
+                <div class="formBotones">
+                    <button type="submit" id="btnGuardar">Guardar</button>
+                    <button type="button" id="btnCancelar">Cancelar</button>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- Tabla de contactos -->
+        <table id="tablaContactos">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Nombre</th>
+                    <th>Apellidos</th>
+                    <th>Email</th>
+                    <th>Teléfono</th>
+                    <th>Cumpleaños</th>
+                    <th>Descripción</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="listaContactos">
+                <!-- Esto lo genero en js -->
+            </tbody>
+        </table>
+
+        <!-- Para los mensajes de información-->
+        <div id="mensaje"></div>
+
+    </main>
+
+</body>
+
+</html>
